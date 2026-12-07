@@ -512,3 +512,7 @@ details.more summary { cursor: pointer; color: var(--color-teal-strong); font-we
 .how .tag { margin-left: 4px; }
 .dact { position: sticky; bottom: 100px; z-index: 3; pointer-events: none; }
 .dact .round { pointer-events: auto; }
+.women-only { background: #FDE8D7; border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 16px; }
+.women-only .wo-head { display: flex; align-items: center; gap: 8px; color: var(--color-orange-strong); font-family: var(--font-heading); }
+.women-only.invalid .err { display: block; }
+.wo-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: #FDE8D7; color: var(--color-orange-strong); font-size: 13px; font-weight: 700; margin-top: 4px; }

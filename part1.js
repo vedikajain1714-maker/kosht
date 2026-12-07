@@ -86,7 +86,6 @@ window.KoshtPart1 = function (api) {
   // the rest is shown only after a mutual "compare Living DNA" consent.
   const AREAS = ["Koramangala", "HSR Layout", "Indiranagar", "Whitefield", "Bellandur", "Jayanagar", "Marathahalli", "Electronic City"];
   const MOVE = ["As soon as possible", "Within a month", "In 2–3 months", "Flexible"];
-  const HOMEPREF = { women: "Women-only home", mixed: "Mixed home is fine" };
   const qById = (id) => DNA.find((q) => q.id === id);
   const BI = DNA.findIndex((q) => q.id === "budget");
   const BUDGET = qById("budget").opts;
@@ -106,28 +105,28 @@ window.KoshtPart1 = function (api) {
   const DEMO_ME = [1, 1, 2, 1, 3, 2, 0, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 2, 2, 1, 3, 0, 1, 3, 2, 2, 1, 1];
   const DEMO_IMP = { tidy: 1, noise: 2, smoke: 1 };
   const PEOPLE = [
-    { id: "p", name: "Priya", age: 24, occ: "UX researcher", area: "HSR Layout", vibe: "sun", move: 1, home: "women", verified: true, likesYou: true, dna: col("p"), imp: { tidy: 2, pets: 2, diet: 1 },
+    { id: "p", name: "Priya", age: 24, occ: "UX researcher", area: "HSR Layout", vibe: "sun", move: 1, verified: true, likesYou: true, dna: col("p"), imp: { tidy: 2, pets: 2, diet: 1 },
       bio: "Researcher by day, terrible baker by night. Looking for a calm, tidy home with people who like Sunday chai.",
       replies: ["Hiii! 👋 Your profile made me smile — I'm also team early mornings.", "I'm looking around HSR or Koramangala, ideally moving within a month. You?", "Want to compare our Living DNA? Easier than 20 questions over chat 😄", "Ananya is also looking — maybe the three of us could do the Trial together?"] },
-    { id: "a", name: "Ananya", age: 23, occ: "Analyst at a fintech", area: "Koramangala", vibe: "heart", move: 0, home: "mixed", verified: true, likesYou: true, asksDna: true, dna: col("a"), imp: { noise: 1, overnight: 1 },
+    { id: "a", name: "Ananya", age: 23, occ: "Analyst at a fintech", area: "Koramangala", vibe: "heart", move: 0, verified: true, likesYou: true, asksDna: true, dna: col("a"), imp: { noise: 1, overnight: 1 },
       bio: "Analyst, weekend trekker, and the friend who always has snacks. Easy-going and happy to split a streaming plan.",
       replies: ["Heyy! So glad we matched 😊", "I sent you a request to compare Living DNA — saves us a lot of guessing.", "My only real non-negotiable is having friends over sometimes. The rest I'm flexible on!", "Shall we start a group and do the Trial? I've heard it's actually fun."] },
-    { id: "meher", name: "Meher", age: 25, occ: "Software engineer", area: "Bellandur", vibe: "triangle", move: 2, home: "women", verified: true, likesYou: false, dna: [2, 3, 3, 1, 2, 1, 1, 1, 1, 2, 0, 2, 0, 1, 1, 1, 2, 1, 2, 0, 4, 0, 0, 2, 2, 1, 1, 3], imp: { noise: 2 },
+    { id: "meher", name: "Meher", age: 25, occ: "Software engineer", area: "Bellandur", vibe: "triangle", move: 2, verified: true, likesYou: false, dna: [2, 3, 3, 1, 2, 1, 1, 1, 1, 2, 0, 2, 0, 1, 1, 1, 2, 1, 2, 0, 4, 0, 0, 2, 2, 1, 1, 3], imp: { noise: 2 },
       bio: "Backend engineer, night owl, plant parent. Quiet on weekdays, big fan of a slow Sunday brunch.",
       replies: ["Hi! Sorry, just finished a late deploy 😅", "I mostly work from home and keep odd hours — is that okay with you?", "Happy to compare Living DNA if you'd like."] },
-    { id: "sana", name: "Sana", age: 22, occ: "MBA student", area: "Indiranagar", vibe: "flower", move: 1, home: "mixed", verified: true, likesYou: true, dna: [2, 2, 1, 2, 2, 1, 0, 1, 3, 1, 2, 3, 3, 2, 3, 2, 2, 3, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3], imp: { parties: 1 },
+    { id: "sana", name: "Sana", age: 22, occ: "MBA student", area: "Indiranagar", vibe: "flower", move: 1, verified: true, likesYou: true, dna: [2, 2, 1, 2, 2, 1, 0, 1, 3, 1, 2, 3, 3, 2, 3, 2, 2, 3, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3], imp: { parties: 1 },
       bio: "MBA student, amateur DJ, always up for a plan. Looking for a fun, chill home close to the Metro.",
       replies: ["Hiii 🎧", "Fair warning: I love hosting! But I'm good about cleaning up after.", "What's your ideal weekend at home?"] },
-    { id: "kavya", name: "Kavya", age: 26, occ: "Resident doctor", area: "Jayanagar", vibe: "square", move: 0, home: "women", verified: false, likesYou: false, dna: [0, 1, 0, 0, 4, 3, 2, 3, 0, 0, 0, 0, 0, 0, 0, 1, 3, 2, 3, 1, 3, 0, 0, 3, 3, 0, 0, 0], imp: { tidy: 2, smoke: 2, diet: 1 },
+    { id: "kavya", name: "Kavya", age: 26, occ: "Resident doctor", area: "Jayanagar", vibe: "square", move: 0, verified: false, likesYou: false, dna: [0, 1, 0, 0, 4, 3, 2, 3, 0, 0, 0, 0, 0, 0, 0, 1, 3, 2, 3, 1, 3, 0, 0, 3, 3, 0, 0, 0], imp: { tidy: 2, smoke: 2, diet: 1 },
       bio: "Resident doctor on rotating shifts. I need a clean, calm space to crash — and I always bring back chikki.",
       replies: ["Hi! Between shifts right now 🙈", "I'm particular about a clean kitchen — and it's vegetarian for me. Hope that's alright.", "Let's compare Living DNA when you get a chance."] },
-    { id: "ishita", name: "Ishita", age: 24, occ: "Content writer", area: "HSR Layout", vibe: "splat", move: 3, home: "mixed", verified: true, likesYou: true, dna: [3, 3, 3, 1, 2, 1, 2, 1, 1, 0, 1, 2, 1, 1, 1, 2, 1, 1, 2, 2, 3, 1, 1, 2, 1, 3, 1, 1], imp: { pets: 2 },
+    { id: "ishita", name: "Ishita", age: 24, occ: "Content writer", area: "HSR Layout", vibe: "splat", move: 3, verified: true, likesYou: true, dna: [3, 3, 3, 1, 2, 1, 2, 1, 1, 0, 1, 2, 1, 1, 1, 2, 1, 1, 2, 2, 3, 1, 1, 2, 1, 3, 1, 1], imp: { pets: 2 },
       bio: "Writer, cat person (Mochi comes with me!), and a big fan of quiet mornings.",
       replies: ["Hello! Mochi says hi too 🐱", "Just to be upfront — I'm moving with my cat. Are you okay with pets?", "If that works, I'd love to compare Living DNA."] },
-    { id: "tanvi", name: "Tanvi", age: 23, occ: "Data scientist", area: "Whitefield", vibe: "hexagon", move: 1, home: "women", verified: true, likesYou: false, dna: [1, 1, 2, 1, 3, 2, 3, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 3, 3, 2, 1, 1, 3, 3, 1, 0, 1], imp: { budget: 1 },
+    { id: "tanvi", name: "Tanvi", age: 23, occ: "Data scientist", area: "Whitefield", vibe: "hexagon", move: 1, verified: true, likesYou: false, dna: [1, 1, 2, 1, 3, 2, 3, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 3, 3, 2, 1, 1, 3, 3, 1, 0, 1], imp: { budget: 1 },
       bio: "Data scientist who meal-preps on Sundays. Organised, budget-conscious, and big on fair splits.",
       replies: ["Hey! 👋", "I like keeping a shared expense tracker — I promise I'm not scary about it 😄", "Where are you looking?"] },
-    { id: "zoya", name: "Zoya", age: 27, occ: "Architect", area: "Koramangala", vibe: "circle", move: 2, home: "mixed", verified: false, likesYou: false, dna: [1, 2, 1, 2, 3, 2, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 3, 2, 2, 1, 2, 1, 1, 3, 2, 2, 2, 3], imp: {},
+    { id: "zoya", name: "Zoya", age: 27, occ: "Architect", area: "Koramangala", vibe: "circle", move: 2, verified: false, likesYou: false, dna: [1, 2, 1, 2, 3, 2, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 3, 2, 2, 1, 2, 1, 1, 3, 2, 2, 2, 3], imp: {},
       bio: "Architect, sketchbook always in my bag. Looking for a bright room and flatmates who like design-y chats.",
       replies: ["Hi there!", "I'm flexible on most things — I just want good light and good people.", "Want to compare Living DNA?"] },
   ];
@@ -145,7 +144,7 @@ window.KoshtPart1 = function (api) {
   function P() {
     const s = st();
     if (!s.p1) s.p1 = {};
-    const d = { profile: false, prefsDone: false, prefs: { areas: [], move: 3, home: "women", bio: "" }, dna: { a: {}, done: false, at: null }, consent: { dna: false, trial: false }, group: null, pass: null, trial: { a: {}, done: false, at: null }, mapAt: null, prompts: {}, decision: null, favs: [], visits: [], reports: [], likes: {}, likeLog: [], matches: [], blocked: [], verified: null, undo: null };
+    const d = { profile: false, prefsDone: false, prefs: { areas: [], move: 3, bio: "" }, dna: { a: {}, done: false, at: null }, consent: { dna: false, trial: false }, group: null, pass: null, trial: { a: {}, done: false, at: null }, mapAt: null, prompts: {}, decision: null, favs: [], visits: [], reports: [], likes: {}, likeLog: [], matches: [], blocked: [], verified: null, undo: null };
     for (const k in d) if (s.p1[k] === undefined) s.p1[k] = d[k];
     return s.p1;
   }
@@ -204,8 +203,9 @@ window.KoshtPart1 = function (api) {
         <div style="font-size:64px;color:var(--color-teal)">${A.logo()}</div>
         <p style="margin-top:0;font-family:var(--font-heading);font-size:20px;color:var(--color-teal-strong)">Your safe Shell-ter</p>
         <div class="onb-art" style="max-width:240px">${A.ILLUS.house()}</div>
-        <h1>Find people you can <span class="o">live with</span></h1>
-        <p>Match with people who live like you, talk for free, and try living together before you sign a lease.</p>
+        <span class="wo-pill">${sm("shield", 14)} Women-only · ID-verified</span>
+        <h1>Find women you can <span class="o">live with</span></h1>
+        <p>A flatmate app only for women. Match with women who live like you, talk for free, and try living together before you sign a lease.</p>
         <div style="width:100%;max-width:320px;margin-top:20px;display:grid;gap:10px">
           <a class="btn btn-primary btn-block" href="#/p1">Find my flatmates ${arrowIc}</a>
           <button class="btn btn-soft btn-block" id="demo">${sm("sparkle")} Try the demo, filled in for you</button>
@@ -217,8 +217,8 @@ window.KoshtPart1 = function (api) {
   function startDemo() {
     const s = st(), p = P();
     s.demo = true;
-    Object.assign(s.me, { name: s.me.name || "Riya", dob: s.me.dob || "2002-05-10", gender: s.me.gender || "woman", city: s.me.city || "Bengaluru", occupation: s.me.occupation || "Product designer", vibe: s.me.vibe || "star" });
-    if (!p.prefsDone) p.prefs = { areas: ["Koramangala", "HSR Layout"], move: 1, home: "women", bio: "Product designer who loves plants, filter coffee and quiet weeknights. Up early, asleep by midnight." };
+    Object.assign(s.me, { name: s.me.name || "Riya", dob: s.me.dob || "2002-05-10", womanOk: true, city: s.me.city || "Bengaluru", occupation: s.me.occupation || "Product designer", vibe: s.me.vibe || "star" });
+    if (!p.prefsDone) p.prefs = { areas: ["Koramangala", "HSR Layout"], move: 1, bio: "Product designer who loves plants, filter coffee and quiet weeknights. Up early, asleep by midnight." };
     if (!p.dna.done) { DNA.forEach((q, i) => { if (!p.dna.a[q.id]) p.dna.a[q.id] = { v: DEMO_ME[i], imp: DEMO_IMP[q.id] || 0 }; }); p.dna.at = now(); }
     save(); location.hash = "#/p1/setup";
   }
@@ -234,10 +234,11 @@ window.KoshtPart1 = function (api) {
       <form id="f" novalidate>
         <label class="field" id="fn"><span>Display name</span><input class="input" name="name" maxlength="40" autocomplete="given-name" value="${esc(me.name)}"><div class="err">Please add your name.</div><div class="tiny muted">Shown on your profile card</div></label>
         <label class="field" id="fd"><span>Date of birth</span><input class="input" type="date" name="dob" value="${esc(me.dob || "")}" max="${api.todayISO()}"><div class="err" id="dobErr">Please add your date of birth.</div><div class="tiny muted">Only used to confirm you're 18+. Others see your age, never the date.</div></label>
-        <label class="field"><span>I am</span><select class="select" name="gender">${[["woman", "A woman"], ["man", "A man"], ["nonbinary", "Non-binary"]].map(([v, l]) => `<option value="${v}" ${(me.gender || "woman") === v ? "selected" : ""}>${l}</option>`).join("")}</select><div class="tiny muted">Only used to respect everyone's living preferences. Not shown on your card.</div></label>
         <label class="field"><span>City</span><select class="select" name="city"><option>Bengaluru</option></select><div class="tiny muted">Kosht is starting in Bengaluru.</div></label>
         <label class="field"><span>Work or study <em>(optional)</em></span><input class="input" name="occ" maxlength="60" value="${esc(me.occupation || "")}" placeholder="e.g. Product designer"></label>
         <div class="field" id="fv"><span>Pick your vibe character</span><div class="vpick" role="radiogroup" aria-label="Vibe character">${A.VIBES.map((v) => `<button type="button" role="radio" aria-checked="${vibe === v.id}" aria-label="${v.name}" data-vibe="${v.id}">${A.vibeSvg(v.id)}</button>`).join("")}</div><div class="err">Pick a character.</div><div class="tiny muted">Your avatar. No photos needed.</div></div>
+        <div class="women-only" id="fw"><div class="wo-head">${sm("shield", 20)}<b>Kosht is for women only</b></div><p class="small" style="margin:4px 0 10px">Every member confirms this, and ID checks make sure each profile belongs to the person using it. Anyone found misusing Kosht is removed.</p>
+          <label class="check" style="border:0;padding:0"><input type="checkbox" name="woman" ${me.womanOk ? "checked" : ""}><span class="t small">I'm a woman, and I'll help keep Kosht a safe space for women</span></label><div class="err">Please confirm to continue.</div></div>
         <button class="btn btn-primary btn-block">Continue ${arrowIc}</button></form>`);
     const f = app.querySelector("#f");
     f.querySelectorAll("[data-vibe]").forEach((b) => (b.onclick = () => { vibe = b.dataset.vibe; f.querySelectorAll("[data-vibe]").forEach((x) => x.setAttribute("aria-checked", x === b)); app.querySelector("#fv").classList.remove("invalid"); }));
@@ -250,8 +251,9 @@ window.KoshtPart1 = function (api) {
       app.querySelector("#dobErr").textContent = msg;
       app.querySelector("#fd").classList.toggle("invalid", dobBad);
       app.querySelector("#fv").classList.toggle("invalid", !vibe);
-      if (!name) return f.name.focus(); if (dobBad) return f.dob.focus(); if (!vibe) return;
-      Object.assign(st().me, { name, dob, gender: f.gender.value, city: "Bengaluru", occupation: f.occ.value.trim(), vibe });
+      app.querySelector("#fw").classList.toggle("invalid", !f.woman.checked);
+      if (!name) return f.name.focus(); if (dobBad) return f.dob.focus(); if (!vibe) return; if (!f.woman.checked) return f.woman.focus();
+      Object.assign(st().me, { name, dob, womanOk: true, city: "Bengaluru", occupation: f.occ.value.trim(), vibe });
       const first = !p.profile; p.profile = true; save();
       if (first || !p.prefsDone) location.hash = "#/p1/prefs"; else { toast("Profile saved"); location.hash = "#/p1/me"; }
     };
@@ -274,8 +276,6 @@ window.KoshtPart1 = function (api) {
         <div class="field" id="fa"><span>Areas you'd live in <em>(up to 3)</em></span><div class="chips">${AREAS.map((a) => `<button type="button" class="chip" aria-pressed="${pr.areas.includes(a)}" data-area="${a}">${a}</button>`).join("")}</div><div class="err">Pick at least one area.</div></div>
         <div class="field"><span>Rent budget (your share, per month)</span><div class="opts" role="radiogroup" aria-label="Budget">${BUDGET.map((b, k) => `<button type="button" class="opt" role="radio" aria-checked="${budget === k}" data-b="${k}">${b}</button>`).join("")}</div></div>
         <div class="field"><span>When do you want to move?</span><div class="chips" role="radiogroup" aria-label="Move-in">${MOVE.map((m, k) => `<button type="button" class="chip" role="radio" aria-checked="${pr.move === k}" data-m="${k}">${m}</button>`).join("")}</div></div>
-        <div class="field"><span>I'd like to live in a…</span>${Object.entries(HOMEPREF).map(([k, l]) => `<label class="radio-card"><input type="radio" name="home" value="${k}" ${pr.home === k ? "checked" : ""}><span><b>${l}</b><small>${k === "women" ? "You'll only see women who also want a women-only home, or are open to one." : "You'll see anyone whose preferences include you."}</small></span></label>`).join("")}
-          <div class="tiny muted">We only show you people whose preferences include you, and the other way round.</div></div>
         <label class="field" id="fb"><span>About you <em>(optional)</em></span><textarea class="textarea" name="bio" maxlength="160" placeholder="A line or two about how you live">${esc(pr.bio)}</textarea><div class="err">For your safety, leave out phone numbers and social handles. Chat on Kosht first.</div><div class="tiny muted">Shown on your card · 160 characters</div></label>
         <button class="btn btn-primary btn-block">${first ? "Continue" : "Save"} ${arrowIc}</button></form>`);
     const f = app.querySelector("#f");
@@ -293,7 +293,7 @@ window.KoshtPart1 = function (api) {
       app.querySelector("#fb").classList.toggle("invalid", bioBad);
       if (!pr.areas.length) return app.querySelector("#fa").scrollIntoView({ block: "center" });
       if (bioBad) return f.bio.focus();
-      p.prefs = { ...pr, home: f.home.value, bio };
+      p.prefs = { ...pr, bio };
       p.dna.a.budget = { ...(p.dna.a.budget || { imp: 0 }), v: budget }; p.dna.at = now();
       p.prefsDone = true; save();
       if (!first) { toast("Preferences saved"); location.hash = "#/p1/me"; }
@@ -303,7 +303,7 @@ window.KoshtPart1 = function (api) {
 
   /* ================= Discover (free) ================= */
   let dTab = "discover", dFilter = { area: "", verified: false, budget: false };
-  const visible = (pp) => !isBlocked(pp.id) && !(pp.home === "women" && (st().me.gender || "woman") !== "woman");
+  const visible = (pp) => !isBlocked(pp.id);
   const passesFilter = (pp) => (!dFilter.area || pp.area === dFilter.area) && (!dFilter.verified || pp.verified) && (!dFilter.budget || pdv(pp, "budget") === myv("budget"));
   const deck = () => PEOPLE.filter((pp) => visible(pp) && !P().likes[pp.id] && passesFilter(pp))
     .sort((x, y) => (P().prefs.areas.includes(y.area) ? 1 : 0) - (P().prefs.areas.includes(x.area) ? 1 : 0));
@@ -327,7 +327,7 @@ window.KoshtPart1 = function (api) {
       <div class="dcard-body">
         <h3>${esc(pp.name)}${pp.age ? `, ${pp.age}` : ""}</h3><div class="small muted">${esc(pp.occ || "")}${pp.occ && pp.area ? " · " : ""}${pp.area ? `${sm("pin", 13)} ${esc(pp.area)}` : ""}</div>
         ${pp.bio ? `<p class="small" style="margin:10px 0">${esc(pp.bio)}</p>` : ""}
-        <div class="facts">${b !== null ? `<span>${sm("rupee", 14)} ${BUDGET[b]}</span>` : ""}<span>${sm("calendar", 14)} ${MOVE[pp.move]}</span><span>${sm("home", 14)} ${HOMEPREF[pp.home]}</span></div>
+        <div class="facts">${b !== null ? `<span>${sm("rupee", 14)} ${BUDGET[b]}</span>` : ""}<span>${sm("calendar", 14)} Move: ${MOVE[pp.move]}</span></div>
         <div class="chips" style="margin-top:10px;gap:6px">${highlights((id) => pdv(pp, id)).map((t) => `<span class="tag">${t}</span>`).join("")}</div>
         ${self ? "" : common.length ? `<div class="common"><b>${sm("sparkle", 14)} You line up on</b><div class="chips" style="gap:6px">${common.map((c) => `<span class="tag on">${c}</span>`).join("")}</div></div>` : P().dna.done ? `<div class="common"><b>Different styles</b> <span class="small">· worth a chat to see how you'd work it out.</span></div>` : ""}
         ${full || self ? "" : `<a class="link" href="#/p1/person/${pp.id}" style="padding:10px 0 0;display:inline-block">See full profile</a>`}
@@ -496,7 +496,7 @@ window.KoshtPart1 = function (api) {
   function reportSheet(id) {
     const pp = person(id);
     sheet(`<h3>Report or block ${esc(pp.name)}</h3><p class="small muted" style="margin-top:-6px">${esc(pp.name)} won't be told who reported them. Blocking hides you from each other and ends any chat.</p>
-      ${["Asked me for money or a deposit", "Fake profile or pretending to be someone else", "Harassment or inappropriate messages", "Seems under 18", "Something else"].map((r, k) => `<label class="radio-card"><input type="radio" name="r" value="${r}" ${k ? "" : "checked"}><span><b>${r}</b></span></label>`).join("")}
+      ${["Asked me for money or a deposit", "Fake profile, or may not be a woman", "Harassment or inappropriate messages", "Seems under 18", "Something else"].map((r, k) => `<label class="radio-card"><input type="radio" name="r" value="${r}" ${k ? "" : "checked"}><span><b>${r}</b></span></label>`).join("")}
       <label class="field"><span>Details <em>(optional)</em></span><textarea class="textarea" id="rd" maxlength="300" style="min-height:70px"></textarea></label>
       <label class="check" style="border:0"><input type="checkbox" id="rb" checked><span class="t small">Also block ${esc(pp.name)}</span></label>
       <button class="btn btn-danger btn-block" id="rs">Send report</button>
@@ -548,14 +548,14 @@ window.KoshtPart1 = function (api) {
     shell("me", `${title("Verify your ID", next.startsWith("#/p1/me") ? "#/p1/me" : next)}
       <div class="verify-hero">${I("shield")}</div>
       <p class="small" style="text-align:center">Verification keeps Kosht safer for everyone. You'll need it before paying for a Compatibility Pass or booking a home visit.</p>
-      <section class="card"><div class="card-head"><h3>What we check</h3></div><ul class="small" style="padding-left:18px;margin:0;display:grid;gap:4px"><li>Your name matches your government ID</li><li>You're 18 or older</li><li>A quick selfie matches your ID photo</li></ul>
+      <section class="card"><div class="card-head"><h3>What we check</h3></div><ul class="small" style="padding-left:18px;margin:0;display:grid;gap:4px"><li>Your name matches your government ID</li><li>You're 18 or older</li><li>A quick selfie matches your ID photo, so every profile belongs to a real woman using it</li></ul>
         <div class="card-head" style="margin-top:12px"><h3>What we keep</h3></div><p class="small" style="margin:0">Only “verified”, your name and the date. <b>We never store your Aadhaar number or ID images.</b></p></section>
       <label class="check" style="border:0"><input type="checkbox" id="ok"><span class="t small">I agree to share my name and date of birth from DigiLocker with Kosht for verification</span></label>
       <div class="banner warn">${I("info")}<span><b>Demo:</b> no real ID is checked. Tapping verify simulates a successful check.</span></div>
       <button class="btn btn-primary btn-block" id="go" disabled>Verify with DigiLocker (demo)</button>`);
     const go = app.querySelector("#go");
     app.querySelector("#ok").onchange = (e) => (go.disabled = !e.target.checked);
-    go.onclick = () => { go.disabled = true; go.textContent = "Checking…"; setTimeout(() => { p.verified = { at: now(), by: "DigiLocker (demo)", checks: ["Name matches government ID", "Age 18+ confirmed", "Selfie matches ID photo"] }; save(); toast("You're ID-verified"); location.hash = next; }, 900); };
+    go.onclick = () => { go.disabled = true; go.textContent = "Checking…"; setTimeout(() => { p.verified = { at: now(), by: "DigiLocker (demo)", checks: ["Name matches government ID", "Age 18+ confirmed", "Selfie matches ID photo", "Women-only membership confirmed"] }; save(); toast("You're ID-verified"); location.hash = next; }, 900); };
   }
 
   /* ================= Living DNA ================= */
@@ -730,6 +730,7 @@ window.KoshtPart1 = function (api) {
   }
   const howItWorks = () => `<section class="card"><div class="card-head"><h3>${I("help")} How it works</h3></div>
     <ol class="small how" style="padding-left:18px;margin:0;display:grid;gap:8px">
+      <li><b>Join a women-only community</b>: confirm at sign-up; ID checks keep profiles real. <span class="tag ok">Free</span></li>
       <li><b>Profile &amp; Living DNA</b>: 28 questions about how you live. <span class="tag ok">Free</span></li>
       <li><b>Discover &amp; match</b>: like people. When it's mutual, you can chat. <span class="tag ok">Free</span></li>
       <li><b>Compare Living DNA</b>: see each other's full answers, only if you both agree. <span class="tag ok">Free</span></li>
@@ -952,7 +953,7 @@ window.KoshtPart1 = function (api) {
         <a href="#/p1/home/${h.id}" style="text-decoration:none;color:inherit;display:block;padding-top:10px">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:18px">${rupees(h.rent)}<span class="small muted" style="font-weight:500"> / person / month</span></b></div>
           <div style="font-weight:600">${esc(h.title)}</div><div class="small muted">${sm("pin", 14)} ${esc(h.area)}, Bengaluru · ${esc(h.type)} · from ${fmtDate(daysAhead(h.from))}</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span class="tag ${verCount(h) === 5 ? "ok" : "wait"}">${sm("shield", 12)} ${verCount(h)} of 5 checks done</span>${h.women ? `<span class="tag">Women-only building</span>` : ""}<span class="tag">${esc(h.partner)}</span></div></a></article>`).join("")
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span class="tag ${verCount(h) === 5 ? "ok" : "wait"}">${sm("shield", 12)} ${verCount(h)} of 5 checks done</span><span class="tag">${h.women ? "Women-only building" : "Women tenants welcome"}</span><span class="tag">${esc(h.partner)}</span></div></a></article>`).join("")
         : `<div class="empty">${I("building")}<p>${savedOnly ? "You haven't saved any homes yet." : "No homes match these filters. Try widening your budget or area."}</p>${active ? '<button class="btn btn-outline btn-sm" id="clr">Clear filters</button>' : ""}</div>`}
       <p class="tiny muted" style="text-align:center">Kosht doesn't own these homes. Listings come from owners, brokers and managers, and are reviewed before going live.</p>`);
     app.querySelector("#sort").onchange = (e) => { filters.sort = e.target.value; viewHomes(q); };
@@ -1055,7 +1056,7 @@ window.KoshtPart1 = function (api) {
   /* ================= Me: profile, privacy & safety ================= */
   function myCard() {
     const p = P(), me = st().me;
-    return personCard({ id: "me", name: myName(), age: me.dob ? ageOf(me.dob) : "", occ: me.occupation, area: p.prefs.areas[0] || "", vibe: me.vibe, move: p.prefs.move, home: p.prefs.home, verified: !!p.verified, bio: p.prefs.bio, dna: DNA.map((q) => myv(q.id)) });
+    return personCard({ id: "me", name: myName(), age: me.dob ? ageOf(me.dob) : "", occ: me.occupation, area: p.prefs.areas[0] || "", vibe: me.vibe, move: p.prefs.move, verified: !!p.verified, bio: p.prefs.bio, dna: DNA.map((q) => myv(q.id)) });
   }
   function viewMe() {
     const p = P(), me = st().me;
@@ -1091,6 +1092,7 @@ window.KoshtPart1 = function (api) {
   function viewHelp() {
     shell("me", `${title("How Kosht works", "#/p1/me")}${howItWorks()}
       <section class="card"><div class="card-head"><h3>${I("shield")} Staying safe</h3></div><ul class="small" style="padding-left:18px;margin:0;display:grid;gap:6px">
+        <li><b>Kosht is women-only.</b> Every member confirms it at sign-up, and ID checks make sure each profile belongs to the woman using it.</li>
         <li>Only mutual matches can message you, and you can unmatch, block or report anyone.</li>
         <li>Never pay a token, advance or deposit before visiting a home and signing an agreement. Kosht never asks you to pay anyone in chat.</li>
         <li>ID verification is needed before paying or booking visits. We never store Aadhaar numbers.</li>
