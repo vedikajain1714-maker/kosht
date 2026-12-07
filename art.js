@@ -60,11 +60,16 @@
   };
   const icon = (n) => ICONS[n] || ICONS.info;
 
-  /* ---------- logo: k✱sht with a shell-star "o" (placeholder until Figma export) ---------- */
-  const shell = (fill = "currentColor") =>
-    `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="${fill}">${[0, 72, 144, 216, 288]
-      .map((a) => `<ellipse cx="12" cy="6" rx="3.2" ry="5.4" transform="rotate(${a} 12 12)"/>`)
-      .join("")}</g><circle cx="12" cy="12" r="2.6" fill="var(--color-orange)"/></svg>`;
+  /* ---------- logo: the "o" is a location pin made of four swirling blades around a ring ---------- */
+  // Redrawn from the brand logo image; replace with the exported Figma SVG when available.
+  const MARK = (() => {
+    const cx = 20, cy = 20, pt = (r, d) => { const a = (d * Math.PI) / 180; return `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`; };
+    const blade = `M${pt(17.5, -112)} A17.5 17.5 0 0 1 ${pt(17.5, -26)} A3.5 3.5 0 0 1 ${pt(10.6, -32)} Q${pt(10.2, -86)} ${pt(17.5, -112)}Z`;
+    return `${[0, 90, 180, 270].map((r) => `<path d="${blade}" transform="rotate(${r} ${cx} ${cy})"/>`).join("")}
+      <circle cx="${cx}" cy="${cy}" r="5.6" fill="none" stroke="currentColor" stroke-width="3.6"/>
+      <path d="M12.6 40.2 Q20 43.2 27.4 40.2 L20.9 49.4 Q20 50.6 19.1 49.4Z"/>`;
+  })();
+  const shell = (fill = "currentColor") => `<svg class="mark" viewBox="0 0 40 51" aria-hidden="true" style="color:${fill}" fill="currentColor">${MARK}</svg>`;
   const logo = () => `<span class="logo" aria-label="Kosht">k${shell()}sht</span>`;
 
   /* ---------- face parts ---------- */
@@ -222,7 +227,7 @@
       <g transform="translate(0 30) scale(.8) translate(20 60)">${person(40, "#C98B62", "#2B1E1A", "#9B7FE0", "#2B3A40", false)}</g>
       <g transform="translate(0 30) scale(.8) translate(300 60)">${person(40, "#8D5B3E", "#1A1210", "#5DBB7A", "#6E9BEA", false, -1)}</g>
     </svg>`,
-    welcome: () => `<svg viewBox="0 0 300 280" role="img" aria-label="A shell-star mark"><circle cx="150" cy="140" r="100" fill="#FDE8D7"/><g transform="translate(90 80) scale(5)">${shell("#0085A0").replace(/<\/?svg[^>]*>/g, "")}</g></svg>`,
+    welcome: () => `<svg viewBox="0 0 300 280" role="img" aria-label="The Kosht mark"><circle cx="150" cy="140" r="100" fill="#FDE8D7"/><g transform="translate(100 66) scale(2.5)" fill="#0085A0" style="color:#0085A0">${MARK}</g></svg>`,
   };
 
   const wave = (fill = "var(--color-teal)", flip = false) =>

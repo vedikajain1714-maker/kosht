@@ -10,25 +10,45 @@ No install needed. From this folder:
 python3 -m http.server 5173
 ```
 
-Then open http://localhost:5173. Data is saved only in your browser (localStorage); **Profile → Reset demo** starts over.
+Then open http://localhost:5173. Data is saved only in your browser (localStorage); **Me → Reset demo** starts over.
 
 ## What's built
 
 ### Part 1 — Kosht 1.0: Discover & Decide
 
+**Try the demo:** on the first screen, tap **Try the demo, filled in for you**. Profile, preferences and Living DNA are pre-filled (you can change anything), and you land in Discover with 8 fictional people to like and match with.
+
+#### How money works (free to connect, pay only when everyone commits)
+
+| Step | Cost | Gate |
+|---|---|---|
+| Profile, preferences, Living DNA | Free | 18+ check |
+| Discover, likes, "Likes you" | Free | Living DNA done before liking · 25 likes a day (anti-spam) |
+| Match + chat | Free | Only mutual matches can message |
+| Compare Living DNA side by side | Free | Both people agree to share |
+| Group of up to 3 | Free | Only matches you've compared Living DNA with |
+| Everyone taps **"I'm in"** | Free | ID verification · new member joins → everyone re-confirms |
+| **Compatibility Pass**: KOSHT Trial + Friction Map | **₹399 per group**: one pays, or split equally (₹133 each for 3) | Unlocks only when everyone is in · pass activates when all shares are paid |
+| Home visits | First 3 completed free, then ₹1,000 | ID verification |
+
+Refund rules (draft, shown in-app): anyone leaves before the Trial starts → everyone refunded in full; map not ready within 14 days → full refund; once the Trial starts, members are locked and the pass is used.
+
+#### Screens
+
 | Area | Screens |
 |---|---|
-| Entry | "Find my flatmates" or "Already living together? Set up your home" |
-| Profile setup | Name, date of birth (18+ check; others only see an age range), city, work |
-| Living DNA | 28 questions in 7 sections; importance (Nice to have / Important / Deal-breaker); "Prefer not to say"; autosave, progress, review, consent step |
-| Group | Up to 3 people; invite code/link; pending/accepted invites; progress per member without revealing answers |
-| Compatibility Pass | ₹399 per group, simulated payment with a "Test payment — no money charged" receipt |
-| KOSHT Trial | 10 real-life scenarios, answered independently |
-| Friction Map | Aligned / Discuss / Potential friction / High priority (colour + icon + label), side-by-side answers, **why** each topic got its label, conversation prompts, agreements. **No score or percentage.** |
-| Decision | Private "We'll live together / Not right now / Still deciding"; group outcome only if everyone shares → "Find a home together" / "Start Kosht 2.0" |
-| Homes | Filters, sort, saved homes, listing detail, verification panel (what was checked, when, by whom, and what wasn't), report listing |
-| Visits | Book a slot with co-visitors, 3 free then ₹1,000 (simulated), 24-hour cancellation rule, safety checklist, share my visit, feedback, "We're moving in here" |
-| Privacy | Consent centre with revoke; the map hides when anyone stops sharing |
+| Entry | Find my flatmates · Try the demo · Already living together? |
+| Setup (3 steps) | Profile (name, DOB 18+, gender for living preferences only, vibe character) → Preferences (areas, budget, move-in, women-only or mixed home, short bio that blocks phone numbers and social handles) → Living DNA |
+| Living DNA | 28 questions in 7 sections; importance; "Prefer not to say"; review shows which 7 answers appear on your card |
+| Discover | Swipeable cards: vibe avatar, ID badge, bio, budget, move-in, home preference, lifestyle highlights, **"You line up on"** chips (no score) · like / pass / undo pass · filters · Likes tab (liked you, waiting) |
+| Match & chat | Match celebration · chats list with unread badges · scripted demo replies · safety banner · warnings before sending money words (token, deposit, UPI…) or phone numbers / handles · menu: view profile, compare, invite to group, unmatch, block & report |
+| Compare Living DNA | Side by side, all 28 answers, Same / Close / Worth a chat labels, filter to "Worth a chat", upsell to the Trial |
+| Group | Stepper: Members → Everyone in? → Compatibility Pass (full or split, share tracker) → Trial → Friction Map → Decide · leave-group refund messaging |
+| ID verification | DigiLocker-style demo, says exactly what's checked and that Aadhaar numbers and ID images are never stored |
+| Friction Map, Decision, Homes, Visits | As before, now using whoever is in your group; "Not right now" leads back to Discover |
+| Me | Verified badge · "How others see you" card preview · privacy (per-match Living DNA sharing with Stop) · blocked people with Unblock · visits · Kosht 2.0 · emergency 112 · reset |
+
+When a group decides to live together and starts Kosht 2.0, **its members become your flatmates in 2.0** (names and characters carry over).
 
 Friction Map rules (no AI, no hidden score): gap = spread of answers ÷ scale length. About one step apart = Aligned; a couple of steps apart = Discuss (or Potential friction if someone marked it important); opposite ends = Potential friction. Deal-breakers and shared importance raise a topic to High priority. The rules are also shown in-app under "How Kosht decides".
 
@@ -46,14 +66,14 @@ Friction Map rules (no AI, no hidden score): gap = spread of answers ÷ scale le
 | Chat | Household group + 1-to-1 chats, search, unread badges, "Let's talk" from a guest alert |
 | Profile | Avatar, roommates, details + UPI ID, change character, mood-sharing default, export, reset |
 
-Priya and Ananya are **demo flatmates** in both parts, so every feature can be tried alone. Payments, invites and partner updates are simulated and labelled as such.
+All people in the app (Priya, Ananya, Meher, Sana, Kavya, Ishita, Tanvi, Zoya) are **fictional demo profiles**, so every feature can be tried alone. Payments, invites and partner updates are simulated and labelled as such.
 
 ## Decisions to confirm
 
 - **Colours** sampled from the design-system PDF: cream `#FFF6EE`, teal `#0085A0`, orange `#D8752D`, pale blue `#F4FAFF` / `#CDE9FF`.
 - **Accessibility shades [DEFAULT — confirm]:** white on `#D8752D` is only 3.2:1, so buttons use `#B85A1A` (4.65:1). Small teal text uses `#006A80` (5.8:1 on cream).
 - **Fonts:** DIN Next Rounded is licensed and not bundled, so **Nunito is a stand-in** for headings. Drop licensed files into the project and add an `@font-face`.
-- **Logo:** drawn as text with a shell-star "o" until the Figma logo export is added.
+- **Logo:** the new pin mark (four swirling blades around a ring, with a pin point) is redrawn as SVG in `art.js` and used in the header, landing, onboarding and app icon. Swap in the official SVG export when ready.
 - **Copy changes per the master prompt:** "Splitwise Integration" → "Split expenses"; "Connect to UPI" → "Pay with a UPI app" (Kosht doesn't process or verify payments).
 
 ## Not in this prototype

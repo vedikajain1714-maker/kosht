@@ -46,11 +46,15 @@
   function seedHousehold(flat, address) {
     const me = { id: "me", name: st.me.name || "You", vibe: st.me.vibe || "circle", role: "admin", joined: now() };
     const spare = ["flower", "sun", "heart", "triangle", "square"].filter((v) => v !== me.vibe);
+    // Coming from Kosht 1.0? Bring the group you matched with into the home.
+    let mates = [];
+    try { if (st.entry === "p1") mates = P1.homeMates(); } catch {}
+    const mate = (i, name) => ({ name: mates[i]?.name || name, vibe: mates[i]?.vibe && mates[i].vibe !== me.vibe ? mates[i].vibe : spare[i] });
     return {
       flat, address: address || "", photos: [], invite: "KOSHT-" + flat.replace(/[^A-Z0-9]/gi, "").toUpperCase().slice(0, 6) + "-" + uid().slice(0, 3).toUpperCase(),
       members: [me,
-        { id: "p", name: "Priya", vibe: spare[0], role: "member", upi: "priya@okdemo", joined: daysAgo(30), demo: true },
-        { id: "a", name: "Ananya", vibe: spare[1], role: "member", upi: "", joined: daysAgo(30), demo: true }],
+        { id: "p", ...mate(0, "Priya"), role: "member", upi: mate(0, "Priya").name.toLowerCase() + "@okdemo", joined: daysAgo(30), demo: true },
+        { id: "a", ...mate(1, "Ananya"), role: "member", upi: "", joined: daysAgo(30), demo: true }],
       sharedMoods: { p: { mood: "good", at: daysAgo(0, 9) }, a: { mood: "ugh", at: daysAgo(0, 11) } },
       tasks: [
         { id: uid(), title: "Refill drinking water can", assignee: null, due: null, priority: "normal", category: "Groceries", room: "kitchen", status: "todo", notes: "", repeat: "none", at: daysAgo(1) },
