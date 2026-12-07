@@ -1,6 +1,6 @@
-# Kosht 2.0 — Live & Manage (prototype)
+# Kosht (prototype)
 
-*Your safe Shell-ter.* A mobile-first web app for running a shared home after moving in.
+*Your safe Shell-ter.* A mobile-first web app that helps women find people they can live with (**Kosht 1.0 — Discover & Decide**) and run their home together after moving in (**Kosht 2.0 — Live & Manage**).
 
 ## Run it
 
@@ -14,6 +14,26 @@ Then open http://localhost:5173. Data is saved only in your browser (localStorag
 
 ## What's built
 
+### Part 1 — Kosht 1.0: Discover & Decide
+
+| Area | Screens |
+|---|---|
+| Entry | "Find my flatmates" or "Already living together? Set up your home" |
+| Profile setup | Name, date of birth (18+ check; others only see an age range), city, work |
+| Living DNA | 28 questions in 7 sections; importance (Nice to have / Important / Deal-breaker); "Prefer not to say"; autosave, progress, review, consent step |
+| Group | Up to 3 people; invite code/link; pending/accepted invites; progress per member without revealing answers |
+| Compatibility Pass | ₹399 per group, simulated payment with a "Test payment — no money charged" receipt |
+| KOSHT Trial | 10 real-life scenarios, answered independently |
+| Friction Map | Aligned / Discuss / Potential friction / High priority (colour + icon + label), side-by-side answers, **why** each topic got its label, conversation prompts, agreements. **No score or percentage.** |
+| Decision | Private "We'll live together / Not right now / Still deciding"; group outcome only if everyone shares → "Find a home together" / "Start Kosht 2.0" |
+| Homes | Filters, sort, saved homes, listing detail, verification panel (what was checked, when, by whom, and what wasn't), report listing |
+| Visits | Book a slot with co-visitors, 3 free then ₹1,000 (simulated), 24-hour cancellation rule, safety checklist, share my visit, feedback, "We're moving in here" |
+| Privacy | Consent centre with revoke; the map hides when anyone stops sharing |
+
+Friction Map rules (no AI, no hidden score): gap = spread of answers ÷ scale length. About one step apart = Aligned; a couple of steps apart = Discuss (or Potential friction if someone marked it important); opposite ends = Potential friction. Deal-breakers and shared importance raise a topic to High priority. The rules are also shown in-app under "How Kosht decides".
+
+### Part 2 — Kosht 2.0: Live & Manage
+
 | Area | Screens |
 |---|---|
 | Onboarding | Congratulations · The Real Journey Begins · kosht 2.0 Welcome · What's New · Your Shared Home Awaits (progress dots, Skip, Back, swipe) |
@@ -26,7 +46,7 @@ Then open http://localhost:5173. Data is saved only in your browser (localStorag
 | Chat | Household group + 1-to-1 chats, search, unread badges, "Let's talk" from a guest alert |
 | Profile | Avatar, roommates, details + UPI ID, change character, mood-sharing default, export, reset |
 
-Priya and Ananya are **demo flatmates** so every feature can be tried alone.
+Priya and Ananya are **demo flatmates** in both parts, so every feature can be tried alone. Payments, invites and partner updates are simulated and labelled as such.
 
 ## Decisions to confirm
 
@@ -38,4 +58,4 @@ Priya and Ananya are **demo flatmates** so every feature can be tried alone.
 
 ## Not in this prototype
 
-Per the master prompt, the full product is a Next.js + Supabase app with auth, Row Level Security, realtime sync, Part 1 (Living DNA, Friction Map, housing, visits), and partner/admin dashboards. This prototype covers Part 2's resident experience only, front-end only, with no server — so nothing syncs between phones yet.
+Per the master prompt, the full product is a Next.js + Supabase app with real accounts, Row Level Security, realtime sync, and partner/admin dashboards. This prototype is front-end only, with no server, so nothing syncs between phones yet, invites don't reach real people, and listings are sample data.

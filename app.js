@@ -215,7 +215,9 @@
   ];
   function viewWelcome(i) {
     i = Math.max(0, Math.min(ONB.length - 1, i | 0));
-    const s = ONB[i], last = i === ONB.length - 1;
+    // Direct-entry users (no Part 1 match) get a neutral first screen instead of "You've found your roomie".
+    const s = i === 0 && st.entry === "direct" ? { art: "house", h: `Welcome <span class="o">Home!</span>`, p: "Already living together? Kosht 2.0 helps you share chores, costs and good vibes." } : ONB[i];
+    const last = i === ONB.length - 1;
     let art;
     if (s.art === null) art = `<div style="margin:28px 0 8px"><div class="logo-20"><span style="font-size:52px;color:var(--color-teal)">${A.logo()}</span></div><div class="big-20" aria-label="2.0">2.0</div></div>`;
     else if (s.art === "new") art = `<div style="margin-top:6px"><span style="font-size:34px;color:var(--color-teal)">${A.logo()}</span> <b class="logo-20"><b style="font-size:34px">2.0</b></b></div>`;
@@ -239,7 +241,7 @@
     let sel = st.me.vibe;
     const draw = () => {
       app.innerHTML = `<div class="onb">
-        <div class="onb-top"><a class="icon-btn" href="${changing ? "#/profile" : "#/welcome/4"}" aria-label="Back" style="color:var(--color-teal-strong)">${I("left")}</a><span></span></div>
+        <div class="onb-top"><a class="icon-btn" href="${changing ? (H() ? "#/profile" : "#/p1/me") : "#/welcome/4"}" aria-label="Back" style="color:var(--color-teal-strong)">${I("left")}</a><span></span></div>
         <div style="padding:0 22px; flex:1">
           <h1 class="teal">Pick your vibe!</h1>
           <p class="muted" style="margin:6px 0 0">Choose a character to be your avatar. You can change it any time in your profile.</p>
@@ -255,7 +257,7 @@
         st.me.vibe = sel;
         if (H()) member("me").vibe = sel;
         save();
-        if (changing) { toast("Character updated"); location.hash = "#/profile"; }
+        if (changing) { toast("Character updated"); location.hash = H() ? "#/profile" : "#/p1/me"; }
         else location.hash = "#/start";
       };
     };
@@ -933,6 +935,7 @@
         <button id="moodDef">${I("eye")} Mood sharing default: ${st.moodDefault === "house" ? "My household" : "Only me"}<span class="chev">${I("right")}</span></button>
         <a href="#/invite">${I("userplus")} Invite flatmates<span class="chev">${I("right")}</span></a>
         <a href="#/vibes">${I("lock")} My private vibe history<span class="chev">${I("right")}</span></a>
+        <a href="#/p1">${I("sparkle")} Kosht 1.0: compatibility &amp; homes<span class="chev">${I("right")}</span></a>
         <button id="csv">${I("download")} Export expenses (CSV)<span class="chev">${I("right")}</span></button>
         <a href="tel:112">${I("shield")} Report a safety concern / emergency: 112<span class="chev">${I("right")}</span></a>
         <button id="reset" style="color:var(--color-danger)">${I("logout")} Reset demo &amp; start over</button>
@@ -940,7 +943,7 @@
       <p class="tiny muted" style="text-align:center">Kosht 2.0 prototype · data is saved only in this browser</p>`);
     app.querySelector("#csv").onclick = exportCSV;
     app.querySelector("#moodDef").onclick = () => { st.moodDefault = st.moodDefault === "house" ? "me" : "house"; save(); viewProfile(); toast(`New check-ins default to: ${st.moodDefault === "house" ? "My household" : "Only me"}`); };
-    app.querySelector("#reset").onclick = () => confirmDialog("Reset Kosht on this device?", "This deletes your home, tasks, expenses, vibes and chats from this browser. It can't be undone.", "Reset everything", () => { try { localStorage.removeItem(KEY); } catch {} st = fresh(); location.hash = "#/welcome/0"; }, true);
+    app.querySelector("#reset").onclick = () => confirmDialog("Reset Kosht on this device?", "This deletes your home, tasks, expenses, vibes and chats from this browser. It can't be undone.", "Reset everything", () => { try { localStorage.removeItem(KEY); } catch {} st = fresh(); location.hash = "#/hello"; }, true);
     app.querySelector("#edit").onclick = () => sheet(`<h3>Edit details</h3>
       <label class="field"><span>Name</span><input class="input" id="pn" maxlength="40" value="${esc(st.me.name)}"></label>
       <label class="field"><span>Location</span><input class="input" id="pl" maxlength="40" value="${esc(st.me.city)}"></label>
@@ -964,6 +967,13 @@
     app.innerHTML = shell("home", `<div class="empty" style="padding-top:60px">${I("help")}<h3 class="teal">This item isn't available</h3><p>It may have been removed.</p><a class="btn btn-primary" href="#/home">Go home</a></div>`);
   }
 
+  /* ================= Part 1 (Kosht 1.0) lives in part1.js ================= */
+  const P1 = window.KoshtPart1({
+    get st() { return st; }, save, toast, sheet, confirmDialog, esc, uid, now, rupees, toPaise, fmtDate, fmtTime, fmtWhen, todayISO, swipe, I, A, app,
+    reset: () => { try { localStorage.removeItem(KEY); } catch {} st = fresh(); location.hash = "#/hello"; },
+    hasHome: () => !!(st.onboarded && H()),
+  });
+
   /* ================= router ================= */
   function route() {
     const [path, qs] = location.hash.replace(/^#/, "").split("?");
@@ -971,12 +981,13 @@
     const q = new URLSearchParams(qs || "");
     document.querySelectorAll(".scrim, .toast-wrap").forEach((n) => n.classList.contains("scrim") && n.remove());
     window.scrollTo(0, 0);
-    const pre = { welcome: 1, vibe: 1, start: 1, space: 1 };
+    const pre = { welcome: 1, vibe: 1, start: 1, space: 1, hello: 1, p1: 1 };
     if (!st.onboarded || !H()) {
-      if (!pre[parts[0]]) { location.replace("#/welcome/0"); return; }
-    } else if (["welcome", "start", "space"].includes(parts[0])) { location.replace("#/home"); return; }
+      if (!pre[parts[0]]) { location.replace("#/hello"); return; }
+    } else if (["welcome", "start", "space", "hello"].includes(parts[0])) { location.replace("#/home"); return; }
     const r = parts[0] || "home";
     const views = {
+      hello: P1.hello, p1: () => P1.route(parts.slice(1), q),
       welcome: () => viewWelcome(+parts[1] || 0), vibe: () => viewVibe(q.get("change") === "1"), start: viewStart, space: viewSpace,
       invite: () => viewInvite(q.get("new") === "1"), home: viewHome, list: viewList, expenses: viewExpenses,
       expense: () => (parts[1] === "new" ? viewExpenseNew() : notFound()), settle: viewSettle,
